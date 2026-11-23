@@ -153,7 +153,10 @@ the one you ran:
 - **Happy path only.** Drop dead ends, retries, exploratory snapshots, and
   anything you did to find your way.
 - **Every page change gets a wait**: `wait --text`, `wait --url`, or
-  `wait --load networkidle`. Never a bare `wait 2000`.
+  `wait --load networkidle`. Never a bare `wait 2000`. If the app never goes
+  network-idle (a realtime client, polling, a websocket), run the replay with
+  `AB_NO_NETWORKIDLE=1`: lib.sh turns each `wait --load networkidle` into
+  `wait --load load` plus a settle of `AB_SETTLE_MS` (default 1500 ms).
 - **Every check the test cares about becomes an `expect_*` line.** A script
   with no assertions only proves nothing crashed. What you looked at in a
   snapshot to decide "this works" is what the assertion checks.

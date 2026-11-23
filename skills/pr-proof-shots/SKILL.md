@@ -18,6 +18,9 @@ the manifest schema, the hard rules, and the shared preamble.
   state, and needs retaking.
 - Extra context a reviewer will want that isn't tied to a criterion: the empty
   state, the before, an adjacent screen the change touches.
+- A `BEFORE` shot of main's behavior for comparison. It runs on main's code, so
+  take it from a main checkout as a context shot, never as a criterion, and
+  label it `BEFORE`.
 
 `pr-proof-test` takes the per-criterion proof shots itself, because those have
 to be captured at the moment the state is on screen. Don't re-shoot a passing
@@ -64,6 +67,11 @@ Write each shot to `<run dir>/shots/<id>-<slug>.png`.
 Wait for the state to settle before capturing: no half-loaded skeletons, no
 open dropdown left over from the previous step. A screenshot of a spinner
 proves nothing.
+
+Follow the contract's shot hygiene for every capture: page zoom at 100%, any
+dev overlay hidden before the first shot, Escape pressed and the cursor parked
+in the bottom-right corner, tooltips opened with `focus`, viewport shots only
+(never `--full`), and the file kept at the size it was captured.
 
 Retakes replace the file only when the user asked for a retake of that exact
 shot. Otherwise add `-b` rather than overwriting; the original may be cited in

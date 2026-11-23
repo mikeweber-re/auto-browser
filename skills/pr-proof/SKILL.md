@@ -54,8 +54,11 @@ from memory of the run:
 - **Criteria**: a table of id, description, result, screenshot as a relative
   link (`shots/<file>`), and where the criteria came from.
 - **Findings**: failures and off-criteria breakage, each with its screenshot.
-- **Not covered**: what the flow couldn't reach, and why. Say it out loud;
-  silence reads as coverage.
+- **Not covered**: what the flow couldn't reach, and why: the manifest's
+  `not_covered`, plus any spec line with no area. Say it out loud; silence
+  reads as coverage.
+- **Re-test**: when the manifest has `retest_of`, say which criteria were
+  re-run and point at the earlier run for the rest.
 
 ### 4. Publish, gated
 

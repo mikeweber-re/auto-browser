@@ -5,6 +5,10 @@
 # Env overrides: BASE_URL, AB_HEADED=1, AB_SESSION, RUN_ID, SKIP_HEALTH=1,
 # WIDTH and HEIGHT (viewport; unset WIDTH keeps the browser default, HEIGHT
 # defaults to 900).
+# AB_NO_NETWORKIDLE=1: every `agent-browser ... wait --load networkidle` runs as
+#   `wait --load load` plus a ${AB_SETTLE_MS:-1500} ms settle. For apps that keep a
+#   connection busy (a realtime client retrying, polling, a websocket), so the page
+#   never goes network-idle and the wait times out.
 # Opt-in capture, off by default:
 #   AB_SHOTS=1         screenshot after each step -> last-run/steps/NN-<step>.png
 #   AB_RECORD=1        video of the run -> last-run/run.webm
@@ -39,7 +43,31 @@ mkdir -p "$PROFILES"
 find "$PROFILES" -mindepth 1 -maxdepth 1 -type d -mtime +1 -exec rm -rf {} + 2>/dev/null || true
 PROFILE="$PROFILES/$SESSION"
 
-ab() { "$AB_BIN" --session "$SESSION" --profile "$PROFILE" ${AB_HEADED:+--headed} "$@"; }
+# Every agent-browser call goes through _ab_run. With AB_NO_NETWORKIDLE,
+# `... wait --load networkidle [--timeout N ...]` runs as `... wait --load load [...]`,
+# then `... wait <AB_SETTLE_MS>` with the same leading args (session, profile).
+# Every other call passes through unchanged.
+_ab_run() {
+  if [[ -n "${AB_NO_NETWORKIDLE:-}" ]]; then
+    local i n=$#; local -a a=("$@")
+    for ((i = 0; i + 2 < n; i++)); do
+      if [[ "${a[i]}" == wait && "${a[i+1]}" == --load && "${a[i+2]}" == networkidle ]]; then
+        a[i+2]=load
+        command "$AB_BIN" "${a[@]}" || return
+        command "$AB_BIN" "${a[@]:0:i}" wait "${AB_SETTLE_MS:-1500}"
+        return
+      fi
+    done
+  fi
+  command "$AB_BIN" "$@"
+}
+
+# With AB_NO_NETWORKIDLE, direct `agent-browser` calls in a replay get the same rewrite.
+if [[ -n "${AB_NO_NETWORKIDLE:-}" ]]; then
+  agent-browser() { _ab_run "$@"; }
+fi
+
+ab() { _ab_run --session "$SESSION" --profile "$PROFILE" ${AB_HEADED:+--headed} "$@"; }
 
 # With AB_SHOTS, each step() first shoots the state the previous step left.
 SHOT_N=0

@@ -10,6 +10,22 @@
   step prompt, a manual step, bug or drift, save or skip) is an
   AskUserQuestion form, so the session shows as waiting for input instead of
   idle.
+- browser-replay: `AB_NO_NETWORKIDLE=1` turns every `wait --load networkidle`
+  into `wait --load load` plus a settle (`AB_SETTLE_MS`, default 1500 ms), for
+  apps that never go network-idle (a realtime client, polling, a websocket).
+- pr-proof-test: new `run.py` (Python 3 and git only, with tests) pins each
+  criterion to the commit it ran on. `start` refuses a checkout that isn't the
+  head of the run's ref or has uncommitted changes, and clears old shots;
+  `mark` refuses a result if the code moved mid-test and a `PASS` with no
+  shot; `affected` lists the criteria a later commit touches, for re-tests.
+- pr-proof-test: maps the diff to `areas` before writing criteria, gives each
+  criterion a `NEW` or `UNCHANGED` chip, lists gaps and `not_covered`, and runs
+  a UI check (clipped, overlapping or off-screen text) after each shot. A
+  `BEFORE` shot of main is a `pr-proof-shots` context shot, not a criterion.
+- pr-proof contract: shot hygiene rules (100% zoom, viewport only, dev overlay
+  hidden, cursor parked, tooltips by focus, no resizing), new optional manifest
+  fields, and a hard rule that a result belongs to one commit. The writeup
+  covers `not_covered` and re-tests.
 
 ## 0.1.0
 

@@ -20,6 +20,7 @@ own when a task fits ("test this flow", "prove this PR works").
 - Claude Code
 - Node.js 18 or newer, and npm
 - `bash`, `jq`, `curl`, `git` (macOS and Linux both work)
+- Python 3, for the pr-proof commit pinning (`pr-proof-test/run.py`)
 - [agent-browser](https://github.com/vercel-labs/agent-browser), the browser
   CLI the skills drive. See Install.
 
