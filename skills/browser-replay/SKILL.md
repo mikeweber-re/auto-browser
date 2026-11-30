@@ -1,6 +1,6 @@
 ---
 name: browser-replay
-description: Replay a saved browser test before driving the browser by hand, and save hand-driven tests as replayable scripts when the flow will likely be tested again (leaning toward saving, asking when unsure). Covers visual checks, end-to-end and workflow tests, QA passes, and pr-proof-test runs. Replays are agent-browser shell scripts or Playwright specs, grouped by a key the user picks (a ticket, a feature, a flow); for a new replay it recommends a kind and lets the user choose. Use whenever you are about to drive a browser to test or verify a flow, when the user asks to rerun, replay, or save a test or flow, asks "do we have a script for this", or invokes /browser-replay. When a replay breaks, it heals UI drift and reports real bugs.
+description: Run a saved browser replay before driving a browser by hand, and save hand-driven flows as replays (grouped under <key>/replays/). Use before any browser test, QA pass or visual check, for "rerun/replay/save this flow", or /browser-replay.
 ---
 
 # browser-replay

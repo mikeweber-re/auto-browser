@@ -18,7 +18,7 @@ set -Eeuo pipefail
 
 AUTO_BROWSER_CLI=${AUTO_BROWSER_CLI:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../bin" && pwd)/auto-browser}
 HERE=$(cd "$(dirname "${BASH_SOURCE[1]}")" && pwd)
-BASE_URL=${BASE_URL:-$("$AUTO_BROWSER_CLI" config | jq -r '.baseUrl')}
+export BASE_URL=${BASE_URL:-$("$AUTO_BROWSER_CLI" config | jq -r '.baseUrl')}
 RUN_ID=${RUN_ID:-$(date +%s)}
 SESSION=${AB_SESSION:-replay-$(basename "$HERE")-$RUN_ID}
 OUT="$HERE/last-run"

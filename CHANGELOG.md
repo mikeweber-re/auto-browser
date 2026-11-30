@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- browser-replay: `lib.sh` exports `BASE_URL`, so helper scripts and
+  child processes a replay starts see the same app URL. Shorter skill
+  description.
 - browser-replay: opt-in capture. `AB_SHOTS=1` saves a screenshot after every
   step (Playwright: screenshots and a trace for every run). `AB_RECORD=1`
   saves a video of the run, `AB_RECORD=mp4` an mp4 for PR attachments (needs
