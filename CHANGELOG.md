@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- browser-replay: unattended runs go headless without asking. An agent with no
+  form tool takes headed or headless from its task, and stops to ask for it
+  when the task doesn't say.
 - browser-replay: `lib.sh` exports `BASE_URL`, so helper scripts and
   child processes a replay starts see the same app URL. Shorter skill
   description.

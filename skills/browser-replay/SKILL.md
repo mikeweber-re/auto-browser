@@ -51,11 +51,15 @@ with the user. Don't guess a port or a login.
 
 - `--playwright` / `--agent-browser`: pick the script kind for a new replay
   and skip the question in **Choose the kind** below.
-- `--headed` / `--headless`: pick the browser mode. With neither, ask with
-  AskUserQuestion before running or recording anything: headed (watch it, but
-  the window can steal focus) or headless (out of sight, no focus steal). Ask
-  once per task. Headed means `AB_HEADED=1` on replays and `--headed` on
-  hand-driven agent-browser; headless means leaving both off.
+- `--headed` / `--headless`: pick the browser mode. Unattended runs (nobody
+  watching: QA passes, scheduled replays, screenshots) go headless without
+  asking. Otherwise, with neither flag, ask with AskUserQuestion before running
+  or recording anything: headed (watch it, but the window can steal focus) or
+  headless (out of sight, no focus steal). Ask once per task. Headed means
+  `AB_HEADED=1` on replays and `--headed` on hand-driven agent-browser;
+  headless means leaving both off. An agent with no form tool takes the mode
+  from its task; if the task doesn't say, it stops and reports that it needs
+  one (there is no default mode).
 - `--shots` / `--record`: opt-in capture for this run, off by default and in
   either mode. `AB_SHOTS=1` saves a screenshot after every step to
   `last-run/steps/NN-<step>.png` (Playwright: a trace with a frame per action).
